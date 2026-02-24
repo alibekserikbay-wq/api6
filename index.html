@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: darkblue;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px;
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    input {
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+    }
+
+    button {
+      padding: 10px 15px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      margin-left: 5px;
+    }
+
+    .result {
+      margin-top: 30px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 30px;
+    }
+
+    .imgs {
+      background-color: rgb(61, 60, 60);
+      border-radius: 20px;
+      padding: 15px;
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .imgs:hover {
+      transform: scale(1.05);
+    }
+
+    .imgs img {
+      width: 100%;
+      border-radius: 15px;
+      margin-bottom: 10px;
+    }
+
+    .imgs h3 {
+      font-size: 18px;
+      margin-bottom: 5px;
+    }
+
+    .imgs p {
+      font-size: 14px;
+      opacity: 0.8;
+    }
+  </style>
+  <body>
+    <div>
+      <h1>ANIME</h1>
+      <input type="text" placeholder="animegoi..." />
+      <button>searsh</button>
+      <div class="result"></div>
+    </div>
+
+    <script>
+      const result = document.querySelector(".result");
+
+      async function naruto() {
+        const url = "https://api.jikan.moe/v4/anime";
+        const promise = await fetch(url);
+        const data = await promise.json();
+        const response = data.data;
+
+        for (let i = 0; i < response.length; i++) {
+          const card = document.createElement("div");
+
+          card.innerHTML = `
+        <div class="imgs">
+      <img src="${response[i].images.jpg.image_url}" width="150" />
+      <h3>${response[i].title}</h3>
+      <p>Year:${response[i].year}</p>
+      <p>Season:${response[i].season}</p>
+    </div>
+      `;
+
+          result.appendChild(card);
+        }
+      }
+
+      naruto();
+    </script>
+  </body>
+   
+</html>
